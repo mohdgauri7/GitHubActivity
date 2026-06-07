@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Convenience launcher for the GitHub Activity CLI.
+#
+# Usage: ./github-activity <username>
+#
+# Compiles the sources on first run (and whenever they change) into ./out,
+# then runs the CLI. Requires a JDK 21+ on the PATH.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SRC="$ROOT/src"
+OUT="$ROOT/out"
+
+mkdir -p "$OUT"
+
+# Recompile only if a source file is newer than the compiled marker.
+if [ ! -f "$OUT/GitHubActivity.class" ] || [ -n "$(find "$SRC" -name '*.java' -newer "$OUT/GitHubActivity.class" 2>/dev/null)" ]; then
+  javac -d "$OUT" "$SRC"/*.java
+fi
+
+exec java -cp "$OUT" GitHubActivity "$@"

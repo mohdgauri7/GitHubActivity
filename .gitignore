@@ -1,0 +1,7 @@
+# IDE / editor
+.idea/
+.claude/
+
+# Compiled output
+out/
+*.class
